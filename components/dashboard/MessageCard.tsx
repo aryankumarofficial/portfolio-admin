@@ -38,6 +38,12 @@ export function MessageCard({ message }: MessageCardProps) {
             {message.email}
           </a>
         </div>
+        {message.moderationStatus === "pending" && (
+          <Badge variant="outline">Pending review</Badge>
+        )}
+        {message.moderationStatus === "flagged" && (
+          <Badge variant="destructive">Flagged for review</Badge>
+        )}
         <p className="text-sm">{message.message}</p>
         <span className="text-xs text-muted-foreground">
           {formatDate(message.createdAt)}

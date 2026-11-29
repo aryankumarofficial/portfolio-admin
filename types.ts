@@ -3,6 +3,7 @@ export type Message = {
   name: string
   email: string
   message: string
+  moderationStatus?: "pending" | "clear" | "flagged"
   isRead: boolean
   createdAt: string
   updatedAt: string
