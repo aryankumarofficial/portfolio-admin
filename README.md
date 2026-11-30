@@ -1,13 +1,12 @@
 # Portfolio Admin
 
-A modern admin dashboard for managing portfolio content, built with Next.js, TypeScript, and shadcn/ui.
+A modern admin dashboard for reading portfolio enquiries, built with Next.js, TypeScript, and shadcn/ui.
 
 ## Features
 
 - **Authentication** - Secure login with JWT cookies
 - **Messages Management** - View and manage contact form submissions
-- **Projects Management** - CRUD operations for portfolio projects
-- **Skills Management** - CRUD operations for skills section
+- **Inbox** - Review moderation labels, retry failed loads and mark individual messages as read
 - **Dark Mode** - Built-in theme support
 
 ## Tech Stack
@@ -24,8 +23,8 @@ A modern admin dashboard for managing portfolio content, built with Next.js, Typ
 
 ### Prerequisites
 
-- Node.js 18+
-- npm or pnpm
+- Node.js 20.9+ and Bun
+- A running portfolio API and an admin account
 
 ### Installation
 
@@ -33,10 +32,12 @@ A modern admin dashboard for managing portfolio content, built with Next.js, Typ
 # Clone the repository
 git clone https://github.com/aryankumarofficial/portfolio-admin
 
+cd portfolio-admin
+
 # Install dependencies
 bun install
 
-# Start development server
+# Set the API URL in .env.local as shown below, then start the server
 bun run dev
 ```
 
@@ -47,7 +48,7 @@ The application will be available at `http://localhost:3000`.
 Create a `.env.local` file in the root directory:
 
 ```env
-NEXT_PUBLIC_API_URL=https://api.aryankumarofficial.dev
+NEXT_PUBLIC_BACKEND_API_URL=http://localhost:5000
 ```
 
 ## Available Scripts

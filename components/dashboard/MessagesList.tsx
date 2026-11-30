@@ -80,12 +80,11 @@ export function MessagesList() {
   return (
     <div className="grid gap-4">
       {inbox.messages.map((message: Message) => (
-        <div
+        <MessageCard
           key={message.id}
-          onClick={() => !message.isRead && handleMarkAsRead(message.id)}
-        >
-          <MessageCard message={message} />
-        </div>
+          message={message}
+          onMarkAsRead={handleMarkAsRead}
+        />
       ))}
     </div>
   )

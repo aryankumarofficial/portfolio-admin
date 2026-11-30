@@ -1,5 +1,7 @@
 "use client"
 
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Message } from "@/types"
@@ -7,10 +9,28 @@ import { Mail, User } from "lucide-react"
 
 interface MessageCardProps {
   message: Message
+  onMarkAsRead: (id: string) => Promise<void>
 }
 
-export function MessageCard({ message }: MessageCardProps) {
-  console.log("message: ", message)
+export function MessageCard({ message, onMarkAsRead }: MessageCardProps) {
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState("")
+  async function markRead() {
+    setSaving(true)
+    setError("")
+    try {
+      await onMarkAsRead(message.id)
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Couldn’t mark this enquiry as read."
+      )
+    } finally {
+      setSaving(false)
+    }
+  }
+
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr)
     return date.toLocaleDateString("en-US", {
@@ -48,6 +68,28 @@ export function MessageCard({ message }: MessageCardProps) {
         <span className="text-xs text-muted-foreground">
           {formatDate(message.createdAt)}
         </span>
+        {!message.isRead && (
+          <div className="grid justify-items-start gap-2">
+            {error && (
+              <p role="alert" className="text-sm text-destructive">
+                {error}
+              </p>
+            )}
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={markRead}
+              disabled={saving}
+            >
+              {saving
+                ? "Saving…"
+                : error
+                  ? "Retry marking as read"
+                  : "Mark as read"}
+            </Button>
+          </div>
+        )}
       </CardContent>
     </Card>
   )
