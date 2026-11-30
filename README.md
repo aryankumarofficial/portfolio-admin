@@ -6,7 +6,7 @@ A modern admin dashboard for reading portfolio enquiries, built with Next.js, Ty
 
 - **Authentication** - Secure login with JWT cookies
 - **Messages Management** - View and manage contact form submissions
-- **Inbox** - Review moderation labels, retry failed loads and mark individual messages as read
+- **Inbox** - Load enquiries 25 at a time, review moderation labels, retry failed requests and mark individual messages as read
 - **Dark Mode** - Built-in theme support
 
 ## Tech Stack
@@ -38,10 +38,10 @@ cd portfolio-admin
 bun install
 
 # Set the API URL in .env.local as shown below, then start the server
-bun run dev
+bun run dev -p 3001
 ```
 
-The application will be available at `http://localhost:3000`.
+The application will be available at `http://localhost:3001`.
 
 ### Environment Variables
 
@@ -50,6 +50,12 @@ Create a `.env.local` file in the root directory:
 ```env
 NEXT_PUBLIC_BACKEND_API_URL=http://localhost:5000
 ```
+
+## How the apps fit together
+
+The [public portfolio](https://github.com/aryankumarofficial/personal-portfolio) owns projects in `src/lib/data/profile/projects.ts` and package prices in `src/lib/data/plans.ts`. Its contact form posts to the [Fastify API](https://github.com/aryankumarofficial/portfolio-backend), which saves the enquiry in PostgreSQL. Follow the API README to migrate that database and seed a local admin account before signing in.
+
+The inbox lives in [MessagesList.tsx](components/dashboard/MessagesList.tsx). Its [API client](lib/api.ts) reads authenticated message pages and sends the mark-as-read update. The dashboard supports enquiries and moderation labels. Edit portfolio content in the public repository.
 
 ## Available Scripts
 

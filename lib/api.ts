@@ -21,9 +21,14 @@ api.interceptors.response.use(
   }
 )
 
-export async function getMessages(): Promise<Message[]> {
-  const res = await api.get("/messages")
-  return res.data
+export type MessagePage = { messages: Message[]; nextCursor: string | null }
+
+export async function getMessages(cursor?: string): Promise<MessagePage> {
+  const { data } = await api.get<MessagePage | Message[]>("/messages", {
+    params: { paged: true, cursor },
+  })
+  // Allows the dashboard and API to deploy in either order.
+  return Array.isArray(data) ? { messages: data, nextCursor: null } : data
 }
 
 export async function login(email: string, password: string) {
